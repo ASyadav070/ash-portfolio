@@ -1,4 +1,4 @@
-import React from "react";
+import React, { lazy, Suspense } from "react";
 import { useNavigate } from "react-router-dom";
 import { Home, User, Briefcase, Mail } from "lucide-react";
 import { motion } from "framer-motion";
@@ -6,7 +6,7 @@ import Orb from "../components/react-bits/Orb";
 import GradientText from "../components/react-bits/GradientText";
 import Magnet from "../components/react-bits/Magnet";
 import { ScrollVelocity } from "../components/ScrollVelocity";
-import Dock from "../components/Dock";
+const Dock = lazy(() => import("../components/Dock"));
 
 const Hero = () => {
   const navigate = useNavigate();
@@ -132,15 +132,17 @@ const Hero = () => {
 
       {/* ========== LAYER 50: Dock Navigation ========== */}
       <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50">
-        <Dock
-          items={dockItems}
-          spring={{ mass: 0.1, stiffness: 150, damping: 12 }}
-          magnification={70}
-          distance={200}
-          panelHeight={64}
-          baseItemSize={50}
-          className="bg-black/40 backdrop-blur-md"
-        />
+        <Suspense fallback={null}>
+          <Dock
+            items={dockItems}
+            spring={{ mass: 0.1, stiffness: 150, damping: 12 }}
+            magnification={70}
+            distance={200}
+            panelHeight={64}
+            baseItemSize={50}
+            className="bg-black/40 backdrop-blur-md"
+          />
+        </Suspense>
       </div>
     </section>
   );

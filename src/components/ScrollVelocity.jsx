@@ -1,4 +1,13 @@
-import { useRef, useLayoutEffect, useState } from 'react';
+/**
+ * ScrollVelocity Component - Performance Optimized
+ * 
+ * Key Optimizations:
+ * 1. ResizeObserver pattern - tracks dimensions without forced reflows
+ * 2. Ref-based storage - animation loop never reads DOM
+ * 3. GPU-accelerated transforms - uses motion values exclusively
+ * 4. No layout thrashing - dimensions cached and only updated on actual resize
+ */
+import { useRef, useLayoutEffect } from 'react';
 import {
   motion,
   useScroll,
@@ -9,21 +18,45 @@ import {
   useAnimationFrame
 } from 'motion/react';
 
+/**
+ * ResizeObserver-based hook that prevents forced reflows
+ * Stores width in a ref to avoid DOM reads during animation loops
+ */
 function useElementWidth(ref) {
-  const [width, setWidth] = useState(0);
+  const widthRef = useRef(0);
+  const observerRef = useRef(null);
 
   useLayoutEffect(() => {
-    function updateWidth() {
-      if (ref.current) {
-        setWidth(ref.current.offsetWidth);
+    const element = ref.current;
+    if (!element) return;
+
+    // Use ResizeObserver for efficient dimension tracking
+    // This only fires when the element actually resizes, not on every frame
+    observerRef.current = new ResizeObserver((entries) => {
+      for (const entry of entries) {
+        // Use contentBoxSize for better performance (avoids layout thrashing)
+        if (entry.contentBoxSize) {
+          const contentBoxSize = Array.isArray(entry.contentBoxSize)
+            ? entry.contentBoxSize[0]
+            : entry.contentBoxSize;
+          widthRef.current = contentBoxSize.inlineSize;
+        } else {
+          // Fallback for older browsers
+          widthRef.current = entry.contentRect.width;
+        }
       }
-    }
-    updateWidth();
-    window.addEventListener('resize', updateWidth);
-    return () => window.removeEventListener('resize', updateWidth);
+    });
+
+    observerRef.current.observe(element);
+
+    return () => {
+      if (observerRef.current) {
+        observerRef.current.disconnect();
+      }
+    };
   }, [ref]);
 
-  return width;
+  return widthRef;
 }
 
 export const ScrollVelocity = ({
@@ -70,7 +103,7 @@ export const ScrollVelocity = ({
     );
 
     const copyRef = useRef(null);
-    const copyWidth = useElementWidth(copyRef);
+    const copyWidthRef = useElementWidth(copyRef);
 
     function wrap(min, max, v) {
       const range = max - min;
@@ -78,22 +111,30 @@ export const ScrollVelocity = ({
       return mod + min;
     }
 
+    // Transform uses the ref value - no DOM reads here
     const x = useTransform(baseX, v => {
-      if (copyWidth === 0) return '0px';
-      return `${wrap(-copyWidth, 0, v)}px`;
+      const width = copyWidthRef.current;
+      if (width === 0) return '0px';
+      return `${wrap(-width, 0, v)}px`;
     });
 
     const directionFactor = useRef(1);
+    
+    // Animation loop is completely "blind" to DOM - only uses refs and motion values
     useAnimationFrame((t, delta) => {
+      // NO DOM READS HERE - only math operations
       let moveBy = directionFactor.current * baseVelocity * (delta / 1000);
 
-      if (velocityFactor.get() < 0) {
+      const velocity = velocityFactor.get();
+      if (velocity < 0) {
         directionFactor.current = -1;
-      } else if (velocityFactor.get() > 0) {
+      } else if (velocity > 0) {
         directionFactor.current = 1;
       }
 
-      moveBy += directionFactor.current * moveBy * velocityFactor.get();
+      moveBy += directionFactor.current * moveBy * velocity;
+      
+      // Only set motion values - this is GPU-accelerated
       baseX.set(baseX.get() + moveBy);
     });
 
@@ -110,7 +151,7 @@ export const ScrollVelocity = ({
       <div className={`${parallaxClassName} relative overflow-hidden`} style={parallaxStyle}>
         <motion.div
           className={`${scrollerClassName} flex whitespace-nowrap text-center font-sans text-4xl font-bold tracking-[-0.02em] drop-shadow md:text-[5rem] md:leading-[5rem]`}
-          style={{ x, ...scrollerStyle }}
+          style={{ x, willChange: 'transform', ...scrollerStyle }}
         >
           {spans}
         </motion.div>

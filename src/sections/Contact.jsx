@@ -1,5 +1,5 @@
-import React, { useState } from 'react'
-import Globe from '../components/Globe'
+import React, { useState, lazy, Suspense } from 'react'
+const Globe = lazy(() => import('../components/Globe'))
 import { Github, Linkedin, Instagram, Mail } from 'lucide-react'
 
 const Contact = () => {
@@ -126,7 +126,9 @@ const Contact = () => {
           {/* Right Column - Globe */}
           <div className="flex items-center justify-center">
             <div className="relative w-full h-[500px] md:h-[600px] flex items-center justify-center">
-              <Globe />
+              <Suspense fallback={<div className="h-full w-full bg-black/50" />}>
+                <Globe />
+              </Suspense>
             </div>
           </div>
 

@@ -2,10 +2,59 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Font loading optimization */
+@layer base {
+  /* If using custom fonts, add font-face with font-display: swap */
+  /* Example:
+  @font-face {
+    font-family: 'YourFont';
+    src: url('/fonts/your-font-black.woff2') format('woff2');
+    font-weight: 900;
+    font-style: normal;
+    font-display: swap;
+  }
+  */
+  
+  /* Optimized system font stack with instant rendering */
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+      'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+      sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
+  text-rendering: optimizeSpeed;
+}
+
+/* Critical text rendering optimization for Hero */
+.font-black,
+h1, h2, h3 {
+  text-rendering: optimizeSpeed;
+  font-synthesis: none;
+}
+
+/* LCP optimization - ensure Hero text renders immediately */
+@layer utilities {
+  .text-5xl,
+  .text-7xl,
+  .text-9xl {
+    font-display: swap;
+    text-rendering: optimizeSpeed;
+  }
+}
+
+/* GPU acceleration for animations */
+.will-change-transform,
+motion.div,
+[data-motion] {
+  will-change: transform;
+  transform: translateZ(0);
 }
 
 /* Floating animation for ProfileCard */

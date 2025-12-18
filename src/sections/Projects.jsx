@@ -6,21 +6,21 @@ const Projects = () => {
   const projects = [
     {
       id: 1,
-      image: 'https://images.unsplash.com/photo-1633356122544-f134324a6cee?w=500',
+      image: 'https://images.unsplash.com/photo-1633356122544-f134324a6cee?w=400&q=75&auto=format&fit=crop',
       name: 'E-Commerce Dashboard',
       content: 'A modern dashboard built with React and Tailwind CSS featuring real-time analytics and inventory management.',
       designation: ['React', 'Node.js', 'MongoDB', 'Tailwind']
     },
     {
       id: 2,
-      image: 'https://images.unsplash.com/photo-1557821552-17105176677c?w=500',
+      image: 'https://images.unsplash.com/photo-1557821552-17105176677c?w=400&q=75&auto=format&fit=crop',
       name: 'AI Content Generator',
       content: 'An AI-powered application that generates creative content using advanced machine learning models.',
       designation: ['Next.js', 'OpenAI', 'TypeScript', 'Vercel']
     },
     {
       id: 3,
-      image: 'https://images.unsplash.com/photo-1618005198919-d3d4b5a92ead?w=500',
+      image: 'https://images.unsplash.com/photo-1618005198919-d3d4b5a92ead?w=400&q=75&auto=format&fit=crop',
       name: 'Real-Time Collaboration Tool',
       content: 'A collaborative workspace with real-time editing, video calls, and project management features.',
       designation: ['React', 'WebRTC', 'Socket.io', 'Express']
@@ -54,6 +54,10 @@ const Projects = () => {
                   <img 
                     src={project.image} 
                     alt={project.name} 
+                    loading="lazy"
+                    decoding="async"
+                    width="400"
+                    height="200"
                     className="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700 ease-out" 
                   />
                 </div>

@@ -16,7 +16,7 @@ const round = (v, precision = 3) => parseFloat(v.toFixed(precision));
 const adjust = (v, fMin, fMax, tMin, tMax) => round(tMin + ((tMax - tMin) * (v - fMin)) / (fMax - fMin));
 
 const ProfileCardComponent = ({
-  avatarUrl = 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?q=80&w=1000&auto=format&fit=crop', // Default placeholder
+  avatarUrl = 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=200&h=200&q=80&auto=format&fit=crop', // Default placeholder
   iconUrl = '',
   grainUrl = '',
   innerGradient,
@@ -316,7 +316,8 @@ const ProfileCardComponent = ({
                 className="avatar"
                 src={avatarUrl}
                 alt={`${name || 'User'} avatar`}
-                loading="lazy"
+                loading="eager"
+                fetchpriority="high"
                 onError={e => {
                   const t = e.target;
                   t.style.display = 'none';

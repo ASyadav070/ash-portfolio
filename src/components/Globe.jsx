@@ -25,7 +25,7 @@ export default function Globe() {
       mapBrightness: 6,
       baseColor: [0.1, 0.6, 0.8],
       markerColor: [0, 1, 1],
-      glowColor: [0.13, 0.83, 0.92],
+      glowColor: [0, 0, 0],
       markers: [
         { location: [20.5937, 78.9629], size: 0.1 }, // India
         { location: [37.7749, -122.4194], size: 0.07 }, // San Francisco

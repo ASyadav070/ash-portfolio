@@ -1,11 +1,11 @@
-import React from 'react'
+import React, { lazy, Suspense } from 'react'
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom'
 import { ReactLenis } from '@studio-freight/react-lenis'
 import Hero from './sections/Hero'
-import About from './sections/About'
-import TechStack from './components/TechStack'
-import Projects from './sections/Projects'
-import Contact from './sections/Contact'
+const About = lazy(() => import('./sections/About'))
+const TechStack = lazy(() => import('./components/TechStack'))
+const Projects = lazy(() => import('./sections/Projects'))
+const Contact = lazy(() => import('./sections/Contact'))
 import DotGrid from './components/react-bits/DotGrid'
 
 function App() {
@@ -28,15 +28,17 @@ function App() {
             <Route path="/" element={
               <>
                 <Hero />
-                <About />
-                <TechStack />
-                <Projects />
-                <Contact />
+                <Suspense fallback={<div />}>
+                  <About />
+                  <TechStack />
+                  <Projects />
+                  <Contact />
+                </Suspense>
               </>
             } />
-            <Route path="/about" element={<About />} />
-            <Route path="/projects" element={<Projects />} />
-            <Route path="/contact" element={<Contact />} />
+            <Route path="/about" element={<Suspense fallback={<div />}><About /></Suspense>} />
+            <Route path="/projects" element={<Suspense fallback={<div />}><Projects /></Suspense>} />
+            <Route path="/contact" element={<Suspense fallback={<div />}><Contact /></Suspense>} />
           </Routes>
         </div>
       </Router>
