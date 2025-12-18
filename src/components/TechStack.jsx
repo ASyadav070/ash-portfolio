@@ -7,20 +7,26 @@ import {
   SiMongodb, 
   SiPostgresql, 
   SiDocker, 
-  SiFigma, 
-  SiGit 
+  SiGit,
+  SiTypescript,
+  SiFramer,
+  SiPrisma,
+  SiNextdotjs
 } from 'react-icons/si'
 
 const TechStack = () => {
   const techStack = [
-    { icon: <SiReact className="text-neutral-400 w-12 h-12 grayscale hover:grayscale-0 hover:text-white transition-all duration-300" />, name: 'React' },
-    { icon: <SiTailwindcss className="text-neutral-400 w-12 h-12 grayscale hover:grayscale-0 hover:text-white transition-all duration-300" />, name: 'Tailwind' },
-    { icon: <SiNodedotjs className="text-neutral-400 w-12 h-12 grayscale hover:grayscale-0 hover:text-white transition-all duration-300" />, name: 'Node.js' },
-    { icon: <SiMongodb className="text-neutral-400 w-12 h-12 grayscale hover:grayscale-0 hover:text-white transition-all duration-300" />, name: 'MongoDB' },
-    { icon: <SiPostgresql className="text-neutral-400 w-12 h-12 grayscale hover:grayscale-0 hover:text-white transition-all duration-300" />, name: 'PostgreSQL' },
-    { icon: <SiDocker className="text-neutral-400 w-12 h-12 grayscale hover:grayscale-0 hover:text-white transition-all duration-300" />, name: 'Docker' },
-    { icon: <SiFigma className="text-neutral-400 w-12 h-12 grayscale hover:grayscale-0 hover:text-white transition-all duration-300" />, name: 'Figma' },
-    { icon: <SiGit className="text-neutral-400 w-12 h-12 grayscale hover:grayscale-0 hover:text-white transition-all duration-300" />, name: 'Git' }
+    { icon: <SiReact className="text-neutral-400 w-16 h-16 grayscale hover:grayscale-0 hover:text-white transition-all duration-300" />, name: 'React' },
+    { icon: <SiNextdotjs className="text-neutral-400 w-16 h-16 grayscale hover:grayscale-0 hover:text-white transition-all duration-300" />, name: 'Next.js' },
+    { icon: <SiTypescript className="text-neutral-400 w-16 h-16 grayscale hover:grayscale-0 hover:text-white transition-all duration-300" />, name: 'TypeScript' },
+    { icon: <SiTailwindcss className="text-neutral-400 w-16 h-16 grayscale hover:grayscale-0 hover:text-white transition-all duration-300" />, name: 'Tailwind' },
+    { icon: <SiFramer className="text-neutral-400 w-16 h-16 grayscale hover:grayscale-0 hover:text-white transition-all duration-300" />, name: 'Framer Motion' },
+    { icon: <SiNodedotjs className="text-neutral-400 w-16 h-16 grayscale hover:grayscale-0 hover:text-white transition-all duration-300" />, name: 'Node.js' },
+    { icon: <SiMongodb className="text-neutral-400 w-16 h-16 grayscale hover:grayscale-0 hover:text-white transition-all duration-300" />, name: 'MongoDB' },
+    { icon: <SiPostgresql className="text-neutral-400 w-16 h-16 grayscale hover:grayscale-0 hover:text-white transition-all duration-300" />, name: 'PostgreSQL' },
+    { icon: <SiPrisma className="text-neutral-400 w-16 h-16 grayscale hover:grayscale-0 hover:text-white transition-all duration-300" />, name: 'Prisma' },
+    { icon: <SiDocker className="text-neutral-400 w-16 h-16 grayscale hover:grayscale-0 hover:text-white transition-all duration-300" />, name: 'Docker' },
+    { icon: <SiGit className="text-neutral-400 w-16 h-16 grayscale hover:grayscale-0 hover:text-white transition-all duration-300" />, name: 'Git' }
   ]
 
   return (

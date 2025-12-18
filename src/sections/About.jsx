@@ -13,17 +13,19 @@ const About = () => {
   return (
     <section className="relative min-h-screen w-full bg-transparent text-white overflow-hidden">
       <div className="relative z-10 flex h-full min-h-screen items-center justify-center px-8 md:px-16 lg:px-24 py-20">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center max-w-7xl w-full">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-16 md:gap-20 lg:gap-24 items-center max-w-7xl w-full">
           
           {/* Left Column: Bio & Stats */}
-          <div className="flex flex-col gap-12">
+          <div className="flex flex-col gap-12 pr-4 md:pr-8">
             {/* Bio Text */}
-            <div>
+            <div className="w-full">
               <ScrollFloat
-                textClassName="text-3xl md:text-4xl lg:text-5xl font-bold leading-relaxed"
+                textClassName="text-2xl md:text-3xl lg:text-4xl font-bold leading-relaxed"
+                containerClassName="hyphens-none"
                 animationDuration={0.8}
               >
-                I am a passionate developer crafting digital experiences. I focus on motion, aesthetics, and performance. I build things that live on the web.
+                Bridging complex backend logic with fluid frontend motion.
+                I build AI-integrated systems that look beautiful, run flawlessly, and drive real value.
               </ScrollFloat>
             </div>
 

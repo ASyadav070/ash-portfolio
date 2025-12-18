@@ -19,9 +19,15 @@ const ScrollFloat = ({
 
   const splitText = useMemo(() => {
     const text = typeof children === 'string' ? children : '';
-    return text.split('').map((char, index) => (
-      <span className="inline-block word" key={index}>
-        {char === ' ' ? '\u00A0' : char}
+    const words = text.split(' ');
+    return words.map((word, wordIndex) => (
+      <span key={wordIndex} className="inline-block whitespace-nowrap" style={{ whiteSpace: 'nowrap' }}>
+        {word.split('').map((char, charIndex) => (
+          <span className="inline-block word" key={`${wordIndex}-${charIndex}`}>
+            {char}
+          </span>
+        ))}
+        {wordIndex < words.length - 1 && <span className="inline-block word">&nbsp;</span>}
       </span>
     ));
   }, [children]);
@@ -65,7 +71,7 @@ const ScrollFloat = ({
 
   return (
     <h2 ref={containerRef} className={`my-5 overflow-hidden ${containerClassName}`}>
-      <span className={`inline-block text-[clamp(1.6rem,4vw,3rem)] leading-[1.5] ${textClassName}`}>{splitText}</span>
+      <span className={`inline-block text-[clamp(1.6rem,4vw,3rem)] leading-[1.5] whitespace-normal ${textClassName}`} style={{ wordBreak: 'keep-all', overflowWrap: 'normal' }}>{splitText}</span>
     </h2>
   );
 };

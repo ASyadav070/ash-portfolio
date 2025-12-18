@@ -57,7 +57,7 @@ const Hero = () => {
       {/* ========== LAYER 10: Main Content ========== */}
       {/* The Orb */}
       <div className="absolute inset-0 z-10 flex items-center justify-center">
-        <div className="w-[600px] h-[600px] relative">
+        <div className="w-[800px] h-[800px] max-w-[90vw] max-h-[90vh] relative">
           <Orb
             hoverIntensity={0.5}
             rotateOnHover={true}
@@ -70,12 +70,12 @@ const Hero = () => {
       {/* The Content (Verb Stack & Button) */}
       <div className="relative z-10 flex h-full flex-col items-center justify-center pointer-events-none">
         {/* Vertical Verb Stack */}
-        <div className="flex flex-col items-center justify-center leading-[0.85] mb-6">
+        <div className="flex flex-col items-center justify-center leading-[0.85] mb-6 px-8">
           <motion.h1 
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease: "easeOut", delay: 0.2 }}
-            className="text-5xl md:text-7xl font-black tracking-tighter bg-gradient-to-b from-white via-white/90 to-white/50 bg-clip-text text-transparent"
+            className="text-5xl md:text-7xl font-black tracking-tighter bg-gradient-to-b from-white via-white/90 to-white/50 bg-clip-text text-transparent px-2"
           >
             DESIGN
           </motion.h1>
@@ -83,7 +83,7 @@ const Hero = () => {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease: "easeOut", delay: 0.4 }}
-            className="text-5xl md:text-7xl font-black tracking-tighter bg-gradient-to-b from-white via-white/90 to-white/50 bg-clip-text text-transparent"
+            className="text-5xl md:text-7xl font-black tracking-tighter bg-gradient-to-b from-white via-white/90 to-white/50 bg-clip-text text-transparent px-2"
           >
             BUILD
           </motion.h1>
@@ -91,7 +91,7 @@ const Hero = () => {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease: "easeOut", delay: 0.6 }}
-            className="text-5xl md:text-7xl font-black tracking-tighter bg-gradient-to-b from-white via-white/90 to-white/50 bg-clip-text text-transparent"
+            className="text-5xl md:text-7xl font-black tracking-tighter bg-gradient-to-b from-white via-white/90 to-white/50 bg-clip-text text-transparent px-2"
           >
             SHIP
           </motion.h1>

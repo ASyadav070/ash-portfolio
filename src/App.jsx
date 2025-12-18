@@ -31,6 +31,7 @@ function App() {
                 <About />
                 <TechStack />
                 <Projects />
+                <Contact />
               </>
             } />
             <Route path="/about" element={<About />} />

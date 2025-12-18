@@ -31,10 +31,10 @@ const Projects = () => {
     <section className="relative min-h-screen w-full bg-transparent text-white py-20">
       <div className="relative z-10 flex flex-col items-center justify-center px-4">
         {/* Header with SplitText */}
-        <div className="text-center mb-16">
+        <div className="text-center mb-16 px-8">
           <SplitText
-            text="SELECTED WORKS"
-            className="text-5xl md:text-7xl font-bold"
+            text="MY PROJECTS"
+            className="text-5xl md:text-7xl font-black tracking-tighter bg-gradient-to-b from-white via-white/90 to-white/50 bg-clip-text text-transparent inline-block px-4"
             delay={50}
           />
         </div>
@@ -44,7 +44,7 @@ const Projects = () => {
           {projects.map((project) => (
             <SpotlightCard
               key={project.id}
-              className="rounded-3xl bg-zinc-900/90 border border-white/10 overflow-hidden p-0 transition-all duration-500 hover:scale-[1.02] hover:shadow-2xl hover:shadow-cyan-500/20 hover:border-cyan-500/30 group"
+              className="rounded-3xl bg-zinc-900/90 border-2 border-white/10 overflow-hidden p-0 transition-all duration-500 hover:scale-[1.02] hover:shadow-[0_0_30px_rgba(34,211,238,0.3),0_0_60px_rgba(34,211,238,0.2),0_0_90px_rgba(34,211,238,0.1)] hover:border-cyan-400/60 group relative before:absolute before:inset-0 before:rounded-3xl before:p-[2px] before:bg-gradient-to-br before:from-cyan-400/20 before:via-transparent before:to-purple-500/20 before:opacity-0 hover:before:opacity-100 before:transition-opacity before:duration-500 before:-z-10"
               spotlightColor="rgba(34, 211, 238, 0.4)"
             >
               <div className="relative z-10 h-full flex flex-col p-[2px]">
